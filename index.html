@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .section {
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Student Information Portal</h1>
+
+    <button onclick="showDetails()">Details</button>
+    <button onclick="showCGPA()">CGPA</button>
+
+    <div id="detailsSection" class="section">
+        <h2>Enter Details</h2>
+        <input type="text" id="name" placeholder="Enter Name"><br><br>
+        <input type="text" id="branch" placeholder="Enter Branch"><br><br>
+        <button onclick="submitDetails()">Submit</button>
+
+        <p id="result"></p>
+    </div>
+
+    <div id="cgpaSection" class="section">
+        <h2>Your CGPA</h2>
+        <input type="number" step="0.01" id="cgpa" placeholder="Enter CGPA">
+        <button onclick="showCgpaResult()">Submit</button>
+        <p id="cgpaResult"></p>
+    </div>
+
+    <script>
+        function showDetails() {
+            document.getElementById("detailsSection").style.display = "block";
+            document.getElementById("cgpaSection").style.display = "none";
+        }
+
+        function showCGPA() {
+            document.getElementById("cgpaSection").style.display = "block";
+            document.getElementById("detailsSection").style.display = "none";
+        }
+
+        function submitDetails() {
+            let name = document.getElementById("name").value;
+            let branch = document.getElementById("branch").value;
+
+            document.getElementById("result").innerHTML =
+                "Name: " + name + "<br>Branch: " + branch;
+        }
+
+        function showCgpaResult() {
+            let cgpa = document.getElementById("cgpa").value;
+
+            document.getElementById("cgpaResult").innerHTML =
+                "CGPA: " + cgpa;
+        }
+    </script>
+
+</body>
+</html>
